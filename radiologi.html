@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a href="kasir.html">Kasir</a>
+        <a class="active" href="radiologi.html">Radiologi</a>
+        <a href="Laboratorium.html">Laboratorium</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Pemeriksaan Radiologi</h2>
+
+            <input id="NamaPasien" placeholder="Nama Pasien">
+
+            <select id="PilihTindakanRadiologi">
+                <option value="">Pilih Tindakan Radiologi</option>
+                <option>MRI</option>
+                <option>Rontgen</option>
+                <option>X-Ray</option>
+                <option>CT Scan</option>
+                <option>USG</option>
+            </select>
+
+            <button onclick="simpanData()">Simpan Hasil</button>
+        </div>
+
+        <div class="card">
+            <h2>Data Radiologi</h2>
+
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Tindakan</th>
+                    <th>Status</th>
+                </tr>
+
+                <tbody id="tpasien">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let pasien =
+            JSON.parse(localStorage.getItem("dataRadiologi")) || [];
+
+        renderTable();
+
+        function simpanData() {
+
+            let NamaPasien =
+                document.getElementById("NamaPasien").value;
+
+            let PilihTindakanRadiologi =
+                document.getElementById("PilihTindakanRadiologi").value;
+
+            if (
+                NamaPasien === "" ||
+                PilihTindakanRadiologi === ""
+            ) {
+                alert("Data pasien wajib diisi");
+                return;
+            }
+
+            pasien.push({
+                Nama: NamaPasien,
+                Tindakan: PilihTindakanRadiologi,
+                Status: "Menunggu"
+            });
+
+            localStorage.setItem(
+                "dataRadiologi",
+                JSON.stringify(pasien)
+            );
+
+            renderTable();
+
+            document.getElementById("NamaPasien").value = "";
+            document.getElementById("PilihTindakanRadiologi").value = "";
+
+            alert("Berhasil disimpan");
+        }
+
+        function renderTable() {
+
+            pasien =
+                JSON.parse(localStorage.getItem("dataRadiologi")) || [];
+
+            let html = "";
+
+            pasien.forEach((item, index) => {
+
+                html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${item.Nama}</td>
+                    <td>${item.Tindakan}</td>
+                    <td>
+                        <span class="badge wait">
+                            ${item.Status}
+                        </span>
+                    </td>
+                </tr>
+                `;
+            });
+
+            document.getElementById("tpasien").innerHTML = html;
+        }
+
+    </script>
+
+</body>
+
+</html>

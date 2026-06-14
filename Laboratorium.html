@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a href="kasir.html">Kasir</a>
+        <a href="radiologi.html">Radiologi</a>
+        <a class="active" href="Laboratorium.html">Laboratorium</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Pemeriksaan Laboratorium</h2>
+
+            <input id="NamaPasien" placeholder="Nama Pasien">
+
+            <select id="PilihPemeriksaanLaboratorium">
+                <option value="">Pilih Pemeriksaan Laboratorium</option>
+                <option>Hematologi</option>
+                <option>Kimia Darah</option>
+                <option>Urinalisis</option>
+                <option>Tes Gula Darah</option>
+                <option>Kolesterol</option>
+                <option>Asam Urat</option>
+                <option>Tes Kehamilan</option>
+                <option>COVID-19</option>
+                <option>Fungsi Hati</option>
+                <option>Fungsi Ginjal</option>
+            </select>
+
+            <button onclick="simpanData()">Simpan Hasil</button>
+        </div>
+
+        <div class="card">
+            <h2>Data Laboratorium</h2>
+
+            <table>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Pemeriksaan</th>
+                    <th>Status</th>
+                </tr>
+
+                <tbody id="tpasien">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let pasien =
+            JSON.parse(localStorage.getItem("dataLab")) || [];
+
+        renderTable();
+
+        function simpanData() {
+
+            let NamaPasien =
+                document.getElementById("NamaPasien").value;
+
+            let PilihPemeriksaanLaboratorium =
+                document.getElementById("PilihPemeriksaanLaboratorium").value;
+
+            if (
+                NamaPasien === "" ||
+                PilihPemeriksaanLaboratorium === ""
+            ) {
+                alert("Data pasien wajib diisi");
+                return;
+            }
+
+            pasien.push({
+                Nama: NamaPasien,
+                Pemeriksaan: PilihPemeriksaanLaboratorium,
+                Status: "Menunggu"
+            });
+
+            localStorage.setItem(
+                "dataLab",
+                JSON.stringify(pasien)
+            );
+
+            renderTable();
+
+            document.getElementById("NamaPasien").value = "";
+            document.getElementById("PilihPemeriksaanLaboratorium").value = "";
+
+            alert("Berhasil disimpan");
+        }
+
+        function renderTable() {
+
+            pasien =
+                JSON.parse(localStorage.getItem("dataLab")) || [];
+
+            let html = "";
+
+            pasien.forEach((item, index) => {
+
+                html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${item.Nama}</td>
+                    <td>${item.Pemeriksaan}</td>
+                    <td>
+                        <span class="badge wait">
+                            ${item.Status}
+                        </span>
+                    </td>
+                </tr>
+                `;
+            });
+
+            document.getElementById("tpasien").innerHTML = html;
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a class="active" href="kasir.html">Kasir</a>
+        <a href="radiologi.html">Radiologi</a>
+        <a href="Laboratorium.html">Laboratorium</a>
+        <a href="login.html">Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="card">
+            <h2>Pembayaran</h2>
+
+            <input id="NamaPasien" placeholder="Nama Pasien">
+            <input id="Total" placeholder="Total Pembayaran">
+
+            <button onclick="simpanData()">Bayar</button>
+        </div>
+
+        <div class="card">
+            <h2>Riwayat Transaksi</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pasien</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tpasien">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        let pasien = JSON.parse(
+            localStorage.getItem("dataKasir")
+        ) || [];
+
+        function simpanData() {
+
+            let NamaPasien =
+                document.getElementById("NamaPasien").value;
+
+            let Total =
+                document.getElementById("Total").value;
+
+            if (NamaPasien === "" || Total === "") {
+                alert("Data pasien dan total harus diisi");
+                return;
+            }
+
+            pasien.push({
+                Nama: NamaPasien,
+                Total: Total,
+                Status: "Lunas"
+            });
+
+            localStorage.setItem(
+                "dataKasir",
+                JSON.stringify(pasien)
+            );
+
+            renderTable();
+
+            document.getElementById("NamaPasien").value = "";
+            document.getElementById("Total").value = "";
+
+            alert("Berhasil disimpan");
+        }
+
+        function renderTable() {
+
+            let dataKasir = JSON.parse(
+                localStorage.getItem("dataKasir")
+            ) || [];
+
+            let html = "";
+
+            dataKasir.forEach((item) => {
+
+                html += `
+                <tr>
+                    <td>${item.Nama}</td>
+                    <td>${item.Total}</td>
+                    <td>${item.Status}</td>
+                </tr>
+                `;
+            });
+
+            document.getElementById("tpasien").innerHTML = html;
+        }
+
+        renderTable();
+
+    </script>
+
+</body>
+
+</html>
